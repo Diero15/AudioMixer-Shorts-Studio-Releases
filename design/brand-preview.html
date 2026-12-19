@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AudioMixer Shorts Studio · Identidad visual</title>
+<style>
+  :root {
+    /* ===== Paleta de marca ===== */
+    --cloud:#F0EEE9;        /* Pantone 11-4201 Cloud Dancer (aprox. sRGB) */
+    --black:#050509;
+    --surface:#12121B;
+    --surface2:#1A1A26;
+    --line:#262636;
+    --violet:#8B5CF6;
+    --cyan:#22D3EE;
+    --amber:#FBBF24;
+    --emerald:#34D399;
+    --pink:#F472B6;
+    --red:#F87171;
+    --muted:#A6A6BD;
+    --faint:#6B6B84;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body {
+    background:var(--black); color:var(--cloud);
+    font-family:"Segoe UI", system-ui, sans-serif;
+    min-height:100vh; padding:40px 20px 80px;
+  }
+  .wrap { max-width:980px; margin:0 auto; }
+  header.hero { text-align:center; padding:24px 0 44px; }
+  .hero .logo-big { margin:0 auto 18px; }
+  .hero h1 { font-size:clamp(26px,4vw,40px); font-weight:800; letter-spacing:-.02em; }
+  .hero h1 em {
+    font-style:normal;
+    background:linear-gradient(90deg, var(--violet), var(--cyan));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero p { color:var(--muted); margin-top:10px; font-size:14px; max-width:560px; margin-left:auto; margin-right:auto; }
+  .pantone-note {
+    display:inline-flex; align-items:center; gap:10px; margin-top:18px;
+    border:1px solid var(--line); border-radius:999px; padding:8px 16px;
+    background:var(--surface); font-size:12px; color:var(--muted);
+  }
+  .pantone-note .dot { width:14px; height:14px; border-radius:50%; background:var(--cloud); box-shadow:0 0 0 1px #0006 inset, 0 0 14px #ffffff55; }
+  .pantone-note b { color:var(--cloud); }
+
+  h2 { font-size:18px; margin:46px 0 6px; display:flex; align-items:center; gap:10px; }
+  h2::before { content:""; width:5px; height:18px; border-radius:3px; background:linear-gradient(180deg,var(--violet),var(--cyan)); }
+  .sub { color:var(--faint); font-size:12px; margin-bottom:18px; }
+
+  /* ===== Swatches ===== */
+  .palette { display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:12px; }
+  .swatch {
+    border:1px solid var(--line); border-radius:14px; overflow:hidden;
+    background:var(--surface); transition:transform .12s;
+  }
+  .swatch:hover { transform:translateY(-2px); }
+  .swatch .color { height:86px; position:relative; }
+  .swatch .color::after {
+    content:attr(data-ratio); position:absolute; right:8px; bottom:8px;
+    font:600 10px/1 Consolas, monospace; padding:3px 6px; border-radius:5px;
+    background:#0009; color:#fff; backdrop-filter:blur(2px);
+  }
+  .swatch .meta { padding:10px 12px; }
+  .swatch .meta b { display:block; font-size:12px; }
+  .swatch .meta code { font-size:10.5px; color:var(--cyan); font-family:Consolas, monospace; }
+  .swatch .meta span { display:block; font-size:10px; color:var(--faint); margin-top:3px; }
+
+  /* ===== Teoría del color ===== */
+  .theory { display:grid; grid-template-columns:230px 1fr; gap:14px; }
+  @media (max-width:640px) { .theory { grid-template-columns:1fr; } }
+  .wheel-card {
+    border:1px solid var(--line); border-radius:16px; background:var(--surface);
+    padding:18px; text-align:center;
+  }
+  .wheel {
+    width:190px; height:190px; border-radius:50%; margin:4px auto 12px; position:relative;
+    background:conic-gradient(from 0deg, #F87171, #FBBF24, #34D399, #22D3EE, #8B5CF6, #F472B6, #F87171);
+    box-shadow:0 0 40px #8b5cf622;
+  }
+  .wheel::after {
+    content:""; position:absolute; inset:27%; border-radius:50%;
+    background:var(--surface); box-shadow:inset 0 0 0 1px var(--line);
+  }
+  .wheel .marker {
+    position:absolute; width:13px; height:13px; border-radius:50%;
+    border:2px solid #050509; box-shadow:0 0 0 1px #ffffff66;
+    transform:translate(-50%,-50%); z-index:2;
+  }
+  .wheel-legend { display:flex; flex-wrap:wrap; gap:6px 10px; justify-content:center; font-size:10px; color:var(--muted); }
+  .wheel-legend i { width:8px; height:8px; border-radius:50%; display:inline-block; margin-right:4px; }
+  .prop-card {
+    border:1px solid var(--line); border-radius:16px; background:var(--surface);
+    padding:18px; display:flex; flex-direction:column; gap:10px;
+  }
+  .prop-title { font-size:12px; font-weight:700; color:var(--cloud); }
+  .prop { display:flex; align-items:center; gap:10px; font-size:11px; color:var(--muted); }
+  .prop .bar { height:10px; border-radius:5px; flex:0 0 auto; }
+  .prop .pct { font:700 11px Consolas, monospace; color:var(--cloud); width:34px; text-align:right; }
+  .assign { width:100%; border-collapse:collapse; font-size:11.5px; margin-top:4px; }
+  .assign td { padding:6px 4px; border-bottom:1px dashed var(--line); color:var(--muted); }
+  .assign td:first-child { color:var(--cloud); font-weight:600; white-space:nowrap; }
+  .assign td:last-child { text-align:right; font-family:Consolas, monospace; font-size:10.5px; }
+  .assign tr:last-child td { border-bottom:none; }
+
+  /* ===== Contraste ===== */
+  .contrast { border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--surface); }
+  table { width:100%; border-collapse:collapse; font-size:12px; }
+  th, td { text-align:left; padding:10px 14px; border-bottom:1px solid var(--line); }
+  th { color:var(--faint); font-size:10px; text-transform:uppercase; letter-spacing:.08em; font-weight:700; }
+  tr:last-child td { border-bottom:none; }
+  td .sample { display:inline-block; padding:3px 9px; border-radius:6px; font-weight:700; font-size:12px; }
+  .pass { color:var(--emerald); font-weight:700; }
+  .pass-aa { color:var(--amber); font-weight:700; }
+  .fail { color:var(--red); font-weight:700; }
+
+  /* ===== Logos ===== */
+  .logo-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:14px; }
+  .logo-card {
+    border:1px solid var(--line); border-radius:16px; overflow:hidden; background:var(--surface);
+  }
+  .logo-card .canvas {
+    height:170px; display:grid; place-items:center; background:var(--black);
+    position:relative;
+  }
+  .logo-card .canvas.light { background:var(--cloud); }
+  .logo-card .caption { padding:12px 14px; border-top:1px solid var(--line); }
+  .logo-card .caption b { font-size:13px; display:flex; align-items:center; gap:8px; }
+  .logo-card .caption b .rec {
+    font-size:8.5px; letter-spacing:.08em; text-transform:uppercase;
+    color:#0D0618; background:var(--cyan); border-radius:999px; padding:2px 7px; font-weight:800;
+  }
+  .logo-card .caption p { font-size:11px; color:var(--faint); margin-top:4px; line-height:1.4; }
+
+  /* ===== Icono de app ===== */
+  .icon-row { display:flex; align-items:flex-end; gap:22px; flex-wrap:wrap; padding:6px 2px; }
+  .icon-item { text-align:center; }
+  .icon-item span { display:block; margin-top:7px; font-size:10px; color:var(--faint); font-family:Consolas, monospace; }
+  .appicon {
+    border-radius:24%; display:grid; place-items:center; overflow:hidden;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(139,92,246,.35), transparent 55%),
+      radial-gradient(circle at 75% 85%, rgba(34,211,238,.28), transparent 55%),
+      #0A0A12;
+    box-shadow:0 10px 28px #000a, inset 0 0 0 1px #ffffff14;
+  }
+
+  /* ===== Wordmark ===== */
+  .wordmark-card {
+    border:1px solid var(--line); border-radius:16px; background:var(--surface);
+    padding:34px 20px; display:grid; gap:26px;
+  }
+  .wordmark { text-align:center; font-weight:800; letter-spacing:-.02em; font-size:clamp(24px,4vw,36px); }
+  .wordmark .w1 { color:var(--cloud); }
+  .wordmark .w2 {
+    background:linear-gradient(90deg,var(--violet),var(--cyan));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .wordmark .w3 { color:var(--muted); font-weight:500; }
+  .tagline { text-align:center; color:var(--faint); font-size:12px; letter-spacing:.28em; text-transform:uppercase; }
+  .light-lockup { background:var(--cloud); border-radius:12px; padding:26px 16px; text-align:center; }
+  .light-lockup .wordmark .w1 { color:#12121B; }
+  .light-lockup .wordmark .w3 { color:#5B5B6E; }
+  .light-lockup .tagline { color:#5B5B6E; }
+
+  footer { margin-top:56px; text-align:center; color:var(--faint); font-size:11px; line-height:1.7; }
+  footer b { color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <svg class="logo-big" width="120" height="120" viewBox="0 0 120 120" aria-label="Logo AudioMixer">
+      <defs>
+        <linearGradient id="g-brand" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#8B5CF6"/>
+          <stop offset="1" stop-color="#22D3EE"/>
+        </linearGradient>
+        <linearGradient id="g-ring" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#22D3EE"/>
+          <stop offset="1" stop-color="#8B5CF6"/>
+        </linearGradient>
+      </defs>
+      <circle cx="60" cy="60" r="52" fill="none" stroke="url(#g-ring)" stroke-width="7"/>
+      <circle cx="60" cy="60" r="34" fill="none" stroke="#F0EEE9" stroke-opacity=".12" stroke-width="1.5"/>
+      <g fill="url(#g-brand)">
+        <rect x="44" y="52" width="6" height="16" rx="3"/>
+        <rect x="54" y="42" width="6" height="36" rx="3"/>
+        <rect x="64" y="47" width="6" height="26" rx="3"/>
+        <rect x="74" y="56" width="6" height="8" rx="3"/>
+      </g>
+    </svg>
+    <h1>AudioMixer <em>Shorts</em> Studio</h1>
+    <p>Identidad visual: mezclador de audio multipista y clips cortos. Propuesta de paleta, contrastes y logo.</p>
+    <div class="pantone-note">
+      <span class="dot"></span>
+      Ancla de color: <b>PANTONE 11-4201 Cloud Dancer</b> · Color del Año 2026
+    </div>
+  </header>
+
+  <!-- ================= PALETA ================= -->
+  <h2>Paleta de colores</h2>
+  <p class="sub">
+    Cloud Dancer como base luminosa sobre un negro de estudio; violeta y cian como contraste de marca;
+    ámbar, esmeralda y rosa como colores semánticos del editor. El valor junto al nombre indica el
+    contraste contra el fondo negro.
+  </p>
+  <div class="palette">
+    <div class="swatch"><div class="color" style="background:#F0EEE9" data-ratio=""></div>
+      <div class="meta"><b>Cloud Dancer</b><code>#F0EEE9</code><span>Pantone 11-4201 · texto y acentos claros</span></div></div>
+    <div class="swatch"><div class="color" style="background:#050509;border-bottom:1px solid #262636" data-ratio=""></div>
+      <div class="meta"><b>Studio Black</b><code>#050509</code><span>Fondo del editor</span></div></div>
+    <div class="swatch"><div class="color" style="background:#12121B" data-ratio=""></div>
+      <div class="meta"><b>Deep Surface</b><code>#12121B</code><span>Paneles y tarjetas</span></div></div>
+    <div class="swatch"><div class="color" style="background:#8B5CF6" data-ratio=""></div>
+      <div class="meta"><b>Electric Violet</b><code>#8B5CF6</code><span>Acción principal</span></div></div>
+    <div class="swatch"><div class="color" style="background:#22D3EE" data-ratio=""></div>
+      <div class="meta"><b>Neon Cyan</b><code>#22D3EE</code><span>Datos, waveform y audio</span></div></div>
+    <div class="swatch"><div class="color" style="background:#FBBF24" data-ratio=""></div>
+      <div class="meta"><b>Signal Amber</b><code>#FBBF24</code><span>Transiciones y avisos</span></div></div>
+    <div class="swatch"><div class="color" style="background:#34D399" data-ratio=""></div>
+      <div class="meta"><b>Vocal Emerald</b><code>#34D399</code><span>Voz detectada y éxito</span></div></div>
+    <div class="swatch"><div class="color" style="background:#F472B6" data-ratio=""></div>
+      <div class="meta"><b>Playhead Pink</b><code>#F472B6</code><span>Cursor de reproducción</span></div></div>
+    <div class="swatch"><div class="color" style="background:#F87171" data-ratio=""></div>
+      <div class="meta"><b>Alert Red</b><code>#F87171</code><span>Errores y límites</span></div></div>
+  </div>
+
+  <!-- ================= TEORÍA DEL COLOR ================= -->
+  <h2>Teoría del color</h2>
+  <p class="sub">
+    Esquema <b>análogo frío</b> (violeta → cian) sobre una base neutra, con <b>acentos complementarios cálidos</b>
+    (ámbar y rosa) para guiar la atención. Cloud Dancer actúa como ancla luminosa y el negro como lienzo.
+  </p>
+  <div class="theory">
+    <div class="wheel-card">
+      <div class="wheel" id="wheel"></div>
+      <div class="wheel-legend" id="wheelLegend"></div>
+    </div>
+    <div class="prop-card">
+      <div class="prop-title">Proporción de uso (regla 60-30-10)</div>
+      <div class="prop"><span class="bar" style="width:60%;background:#050509;border:1px solid #262636"></span><span class="pct">60%</span> Negro de estudio · fondo</div>
+      <div class="prop"><span class="bar" style="width:25%;background:#F0EEE9"></span><span class="pct">25%</span> Cloud Dancer + superficies · texto y paneles</div>
+      <div class="prop"><span class="bar" style="width:10%;background:#8B5CF6"></span><span class="pct">10%</span> Violeta · acción principal</div>
+      <div class="prop"><span class="bar" style="width:5%;background:linear-gradient(90deg,#22D3EE,#FBBF24,#34D399,#F472B6)"></span><span class="pct">5%</span> Acentos semánticos</div>
+
+      <div class="prop-title" style="margin-top:8px">Propuesta final por elemento</div>
+      <table class="assign">
+        <tr><td>Fondo del editor</td><td>#050509</td></tr>
+        <tr><td>Paneles / tarjetas</td><td>#12121B</td></tr>
+        <tr><td>Texto principal</td><td>#F0EEE9</td></tr>
+        <tr><td>Texto secundario</td><td>#A6A6BD</td></tr>
+        <tr><td>Botón principal</td><td>#8B5CF6</td></tr>
+        <tr><td>Waveform / métricas</td><td>#22D3EE</td></tr>
+        <tr><td>Transición</td><td>#FBBF24</td></tr>
+        <tr><td>Voz / éxito</td><td>#34D399</td></tr>
+        <tr><td>Playhead</td><td>#F472B6</td></tr>
+        <tr><td>Error / límite</td><td>#F87171</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ================= CONTRASTE ================= -->
+  <h2>Contraste (WCAG)</h2>
+  <p class="sub">Pares de color pensados para el editor. AA normal exige 4.5:1 y AAA 7:1.</p>
+  <div class="contrast">
+    <table id="contrastTable">
+      <thead><tr><th>Muestra</th><th>Fondo</th><th>Ratio</th><th>Nivel</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <!-- ================= CONCEPTOS DE LOGO ================= -->
+  <h2>Conceptos de logo</h2>
+  <p class="sub">Tres direcciones para elegir. Todas usan la paleta anterior y se ven a tamaño pequeño.</p>
+  <div class="logo-grid">
+
+    <!-- Concepto 1: anillo + waveform -->
+    <div class="logo-card">
+      <div class="canvas">
+        <svg width="110" height="110" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="50" fill="none" stroke="url(#g-ring)" stroke-width="8"/>
+          <g fill="url(#g-brand)">
+            <rect x="42" y="52" width="7" height="16" rx="3.5"/>
+            <rect x="53" y="40" width="7" height="40" rx="3.5"/>
+            <rect x="64" y="48" width="7" height="24" rx="3.5"/>
+            <rect x="75" y="56" width="7" height="8" rx="3.5"/>
+          </g>
+        </svg>
+      </div>
+      <div class="caption">
+        <b>Wave Ring <span class="rec">Recomendado</span></b>
+        <p>Anillo de vinilo + waveform. Se reconoce a 24 px y funciona en cualquier fondo.</p>
+      </div>
+    </div>
+
+    <!-- Concepto 2: burbuja de chat + waveform -->
+    <div class="logo-card">
+      <div class="canvas">
+        <svg width="110" height="110" viewBox="0 0 120 120">
+          <path d="M22 26h76a10 10 0 0 1 10 10v40a10 10 0 0 1-10 10H58l-18 14v-14H22a10 10 0 0 1-10-10V36a10 10 0 0 1 10-10z"
+                fill="none" stroke="url(#g-ring)" stroke-width="7"/>
+          <g fill="url(#g-brand)">
+            <rect x="35" y="50" width="6" height="12" rx="3"/>
+            <rect x="45" y="42" width="6" height="28" rx="3"/>
+            <rect x="55" y="46" width="6" height="20" rx="3"/>
+            <rect x="65" y="38" width="6" height="36" rx="3"/>
+            <rect x="75" y="50" width="6" height="12" rx="3"/>
+          </g>
+        </svg>
+      </div>
+      <div class="caption">
+        <b>Short Bubble</b>
+        <p>Burbuja de chat con onda dentro: comunica "audio corto para compartir".</p>
+      </div>
+    </div>
+
+    <!-- Concepto 3: monograma A equalizer -->
+    <div class="logo-card">
+      <div class="canvas">
+        <svg width="110" height="110" viewBox="0 0 120 120">
+          <g fill="url(#g-brand)">
+            <rect x="30" y="58" width="9" height="30" rx="4.5"/>
+            <rect x="44" y="34" width="9" height="54" rx="4.5"/>
+            <rect x="58" y="48" width="9" height="40" rx="4.5"/>
+            <rect x="72" y="26" width="9" height="62" rx="4.5"/>
+            <rect x="86" y="58" width="9" height="30" rx="4.5"/>
+          </g>
+          <rect x="26" y="72" width="73" height="7" rx="3.5" fill="#F0EEE9" fill-opacity=".85"/>
+        </svg>
+      </div>
+      <div class="caption">
+        <b>A-Bars</b>
+        <p>La "A" de Audio formada por barras de ecualizador. Más editorial, menos literal.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ICONO DE APP ================= -->
+  <h2>Icono de app</h2>
+  <p class="sub">El concepto Wave Ring aplicado al icono, probado a distintos tamaños.</p>
+  <div class="icon-row">
+    <div class="icon-item">
+      <div class="appicon" style="width:132px;height:132px">
+        <svg width="96" height="96" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="48" fill="none" stroke="url(#g-ring)" stroke-width="8"/>
+          <g fill="url(#g-brand)">
+            <rect x="44" y="52" width="6" height="16" rx="3"/>
+            <rect x="54" y="42" width="6" height="36" rx="3"/>
+            <rect x="64" y="47" width="6" height="26" rx="3"/>
+            <rect x="74" y="56" width="6" height="8" rx="3"/>
+          </g>
+        </svg>
+      </div>
+      <span>512 px</span>
+    </div>
+    <div class="icon-item">
+      <div class="appicon" style="width:88px;height:88px">
+        <svg width="62" height="62" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="48" fill="none" stroke="url(#g-ring)" stroke-width="8"/>
+          <g fill="url(#g-brand)">
+            <rect x="44" y="52" width="6" height="16" rx="3"/>
+            <rect x="54" y="42" width="6" height="36" rx="3"/>
+            <rect x="64" y="47" width="6" height="26" rx="3"/>
+            <rect x="74" y="56" width="6" height="8" rx="3"/>
+          </g>
+        </svg>
+      </div>
+      <span>192 px</span>
+    </div>
+    <div class="icon-item">
+      <div class="appicon" style="width:56px;height:56px">
+        <svg width="40" height="40" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="48" fill="none" stroke="url(#g-ring)" stroke-width="8"/>
+          <g fill="url(#g-brand)">
+            <rect x="44" y="52" width="6" height="16" rx="3"/>
+            <rect x="54" y="42" width="6" height="36" rx="3"/>
+            <rect x="64" y="47" width="6" height="26" rx="3"/>
+            <rect x="74" y="56" width="6" height="8" rx="3"/>
+          </g>
+        </svg>
+      </div>
+      <span>48 px</span>
+    </div>
+    <div class="icon-item">
+      <div class="appicon" style="width:34px;height:34px">
+        <svg width="24" height="24" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="48" fill="none" stroke="url(#g-ring)" stroke-width="8"/>
+          <g fill="url(#g-brand)">
+            <rect x="44" y="52" width="6" height="16" rx="3"/>
+            <rect x="54" y="42" width="6" height="36" rx="3"/>
+            <rect x="64" y="47" width="6" height="26" rx="3"/>
+            <rect x="74" y="56" width="6" height="8" rx="3"/>
+          </g>
+        </svg>
+      </div>
+      <span>24 px</span>
+    </div>
+  </div>
+
+  <!-- ================= WORDMARK ================= -->
+  <h2>Logotipo (wordmark)</h2>
+  <p class="sub">Versión sobre fondo oscuro y sobre Cloud Dancer.</p>
+  <div class="wordmark-card">
+    <div>
+      <div class="wordmark"><span class="w1">AudioMixer</span> <span class="w2">Shorts</span> <span class="w3">Studio</span></div>
+      <div class="tagline">corta · mezcla · exporta</div>
+    </div>
+    <div class="light-lockup">
+      <div class="wordmark"><span class="w1">AudioMixer</span> <span class="w2">Shorts</span> <span class="w3">Studio</span></div>
+      <div class="tagline">corta · mezcla · exporta</div>
+    </div>
+  </div>
+
+  <footer>
+    <b>AudioMixer Shorts Studio</b> · Identidad visual v1<br>
+    PANTONE 11-4201 Cloud Dancer (Color del Año 2026) convertido a sRGB aproximado · Los nombres de marca son referencias de inspiración.
+  </footer>
+</div>
+
+<script>
+  /* ============ Contraste WCAG calculado en vivo ============ */
+  function lum(hex) {
+    const c = hex.replace('#', '').match(/../g).map((h) => parseInt(h, 16) / 255);
+    const lin = c.map((v) => (v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)));
+    return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
+  }
+  function ratio(a, b) {
+    const la = lum(a), lb = lum(b);
+    return ((Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05));
+  }
+
+  const pairs = [
+    ['Cloud Dancer sobre negro', '#F0EEE9', '#050509'],
+    ['Cian sobre negro', '#22D3EE', '#050509'],
+    ['Ámbar sobre negro', '#FBBF24', '#050509'],
+    ['Esmeralda sobre negro', '#34D399', '#050509'],
+    ['Rosa sobre negro', '#F472B6', '#050509'],
+    ['Violeta sobre negro', '#8B5CF6', '#050509'],
+    ['Rojo sobre negro', '#F87171', '#050509'],
+    ['Texto atenuado sobre negro', '#A6A6BD', '#050509'],
+    ['Negro de estudio sobre Cloud Dancer', '#050509', '#F0EEE9'],
+    ['Negro de estudio sobre violeta', '#0D0618', '#8B5CF6'],
+    ['Negro de estudio sobre cian', '#04262B', '#22D3EE']
+  ];
+  const tbody = document.querySelector('#contrastTable tbody');
+  pairs.forEach(([label, fg, bg]) => {
+    const r = ratio(fg, bg);
+    const level = r >= 7 ? '<span class="pass">AAA</span>'
+      : r >= 4.5 ? '<span class="pass-aa">AA</span>'
+      : '<span class="fail">Bajo</span>';
+    const tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td><span class="sample" style="color:' + fg + ';background:' + bg + '">' + label + '</span></td>' +
+      '<td><code style="color:#6B6B84;font-family:Consolas">' + bg + '</code></td>' +
+      '<td style="font-family:Consolas,monospace;color:#F0EEE9">' + r.toFixed(2) + ':1</td>' +
+      '<td>' + level + '</td>';
+    tbody.appendChild(tr);
+  });
+
+  /* ============ Contraste en los swatches ============ */
+  document.querySelectorAll('.swatch .color').forEach((el) => {
+    const bg = el.style.background || '#000';
+    const m = bg.match(/#[0-9a-fA-F]{6}/);
+    if (m) el.dataset.ratio = ratio('#F0EEE9', m[0]).toFixed(1) + ':1';
+  });
+
+  /* ============ Rueda cromática: marcadores de la paleta ============ */
+  const hues = [
+    { hue: 270, color: '#8B5CF6', label: 'Violeta' },
+    { hue: 187, color: '#22D3EE', label: 'Cian' },
+    { hue: 45, color: '#FBBF24', label: 'Ámbar' },
+    { hue: 160, color: '#34D399', label: 'Esmeralda' },
+    { hue: 330, color: '#F472B6', label: 'Rosa' },
+    { hue: 0, color: '#F87171', label: 'Rojo' }
+  ];
+  const wheel = document.getElementById('wheel');
+  const legend = document.getElementById('wheelLegend');
+  const R = 81; // radio de los marcadores (rueda de 190 px)
+  hues.forEach((h) => {
+    const a = ((h.hue - 90) * Math.PI) / 180;
+    const dot = document.createElement('div');
+    dot.className = 'marker';
+    dot.style.background = h.color;
+    dot.style.left = 95 + Math.cos(a) * R + 'px';
+    dot.style.top = 95 + Math.sin(a) * R + 'px';
+    dot.title = h.label + ' · ' + h.hue + '°';
+    wheel.appendChild(dot);
+
+    const tag = document.createElement('span');
+    tag.innerHTML = '<i style="background:' + h.color + '"></i>' + h.label;
+    legend.appendChild(tag);
+  });
+</script>
+</body>
+</html>
