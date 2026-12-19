@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AudioMixer Shorts Studio · Logo v2</title>
+<style>
+  :root {
+    --cloud:#F0EEE9; --black:#050509; --surface:#12121B; --surface2:#1A1A26; --line:#262636;
+    --violet:#8B5CF6; --cyan:#22D3EE; --amber:#FBBF24; --emerald:#34D399; --pink:#F472B6;
+    --muted:#A6A6BD; --faint:#6B6B84;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--black); color:var(--cloud); font-family:"Segoe UI", system-ui, sans-serif; padding:40px 20px 80px; }
+  .wrap { max-width:980px; margin:0 auto; }
+  h1 { font-size:clamp(24px,4vw,36px); font-weight:800; letter-spacing:-.02em; }
+  h1 em { font-style:normal; background:linear-gradient(90deg,var(--violet),var(--cyan)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .lead { color:var(--muted); font-size:14px; margin-top:8px; max-width:620px; }
+  h2 { font-size:17px; margin:46px 0 14px; display:flex; align-items:center; gap:10px; }
+  h2::before { content:""; width:5px; height:17px; border-radius:3px; background:linear-gradient(180deg,var(--violet),var(--cyan)); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:14px; }
+  .card { border:1px solid var(--line); border-radius:16px; overflow:hidden; background:var(--surface); }
+  .card .canvas { height:200px; display:grid; place-items:center; background:var(--black); }
+  .card .canvas.light { background:var(--cloud); }
+  .card .caption { padding:14px 16px; border-top:1px solid var(--line); }
+  .card .caption b { font-size:14px; display:flex; align-items:center; gap:8px; }
+  .rec { font-size:8.5px; letter-spacing:.08em; text-transform:uppercase; color:#0D0618; background:var(--cyan); border-radius:999px; padding:2px 8px; font-weight:800; }
+  .card .caption p { font-size:11.5px; color:var(--faint); margin-top:5px; line-height:1.45; }
+  .icon-row { display:flex; align-items:flex-end; gap:24px; flex-wrap:wrap; border:1px solid var(--line); border-radius:16px; background:var(--surface); padding:22px; }
+  .icon-item { text-align:center; }
+  .icon-item span { display:block; margin-top:7px; font-size:10px; color:var(--faint); font-family:Consolas, monospace; }
+  .appicon {
+    border-radius:24%; display:grid; place-items:center; overflow:hidden;
+    background:radial-gradient(circle at 30% 20%, rgba(139,92,246,.30), transparent 55%),
+               radial-gradient(circle at 75% 85%, rgba(34,211,238,.24), transparent 55%), #0A0A12;
+    box-shadow:0 10px 28px #000a, inset 0 0 0 1px #ffffff14;
+  }
+  .wordmark-card { border:1px solid var(--line); border-radius:16px; background:var(--surface); padding:34px 20px; display:grid; gap:26px; }
+  .wordmark { text-align:center; font-weight:800; letter-spacing:-.02em; font-size:clamp(24px,4vw,36px); }
+  .w1 { color:var(--cloud); }
+  .w2 { background:linear-gradient(90deg,var(--violet),var(--cyan)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .w3 { color:var(--muted); font-weight:500; }
+  .tagline { text-align:center; color:var(--faint); font-size:12px; letter-spacing:.28em; text-transform:uppercase; }
+  .light-lockup { background:var(--cloud); border-radius:12px; padding:26px 16px; }
+  .light-lockup .w1 { color:#12121B; } .light-lockup .w3 { color:#5B5B6E; } .light-lockup .tagline { color:#5B5B6E; }
+  .note { font-size:11px; color:var(--faint); margin-top:10px; line-height:1.6; }
+  footer { margin-top:56px; text-align:center; color:var(--faint); font-size:11px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <linearGradient id="gv" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#8B5CF6"/><stop offset="1" stop-color="#22D3EE"/>
+      </linearGradient>
+      <linearGradient id="gc" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#8B5CF6"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <h1>AudioMixer <em>Shorts</em> Studio · Logo v2</h1>
+  <p class="lead">
+    Nuevas propuestas para reemplazar el logo genérico. Todas se construyen con geometría simple
+    (barras, líneas y una diagonal de corte) para que funcionen a 24 px y hereden la paleta de marca.
+  </p>
+
+  <h2>Conceptos</h2>
+  <div class="grid">
+
+    <!-- ===== 0. S-Signature (según boceto) ===== -->
+    <div class="card">
+      <div class="canvas">
+        <svg width="170" height="170" viewBox="0 0 120 120">
+          <!-- diagonal de corte, por detrás de la onda -->
+          <line x1="12" y1="80" x2="108" y2="32" stroke="#F472B6" stroke-width="2.4" stroke-linecap="round"/>
+          <!-- S principal -->
+          <path d="M 76 24 C 58 12 32 14 28 31 C 24 46 42 52 58 58 C 76 65 84 74 78 86 C 70 101 42 99 32 90"
+                fill="none" stroke="url(#gv)" stroke-width="7.5" stroke-linecap="round"/>
+          <!-- play en la punta superior -->
+          <path d="M 80 14 L 80 34 L 98 24 Z" fill="none" stroke="url(#gv)" stroke-width="4" stroke-linejoin="round"/>
+          <!-- pausa en la cola inferior -->
+          <rect x="19" y="82" width="5" height="15" rx="2.5" fill="url(#gv)"/>
+          <rect x="28" y="82" width="5" height="15" rx="2.5" fill="url(#gv)"/>
+          <!-- waveform central -->
+          <g fill="#F0EEE9">
+            <rect x="49" y="52" width="4.5" height="16" rx="2.25"/>
+            <rect x="57" y="44" width="4.5" height="32" rx="2.25"/>
+            <rect x="65" y="48" width="4.5" height="24" rx="2.25"/>
+            <rect x="73" y="55" width="4.5" height="10" rx="2.25"/>
+          </g>
+        </svg>
+      </div>
+      <div class="caption">
+        <b>S-Signature <span class="rec">Recomendado</span></b>
+        <p>Tu boceto: la S fluye del play (arriba) a la pausa (abajo), con la waveform cortada por la diagonal en el centro. Línea fina, se lee como firma.</p>
+      </div>
+    </div>
+
+    <!-- ===== 1. S-Cut Play ===== -->
+    <div class="card">
+      <div class="canvas">
+        <svg width="150" height="150" viewBox="0 0 120 120">
+          <mask id="cutMask">
+            <rect width="120" height="120" fill="white"/>
+            <rect x="-30" y="52" width="180" height="16" fill="black" transform="rotate(-22 60 60)"/>
+          </mask>
+          <path d="M 80 30 C 80 13 42 13 42 31 C 42 48 78 52 78 69 C 78 87 42 89 42 76"
+                fill="none" stroke="url(#gv)" stroke-width="13" stroke-linecap="round" mask="url(#cutMask)"/>
+          <path d="M 42 63 L 42 89 L 63 76 Z" fill="url(#gv)"/>
+          <g transform="rotate(-22 60 60)">
+            <path d="M 6 60 q 7 -4 14 0 t 14 0 t 14 0" fill="none" stroke="#F472B6" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M 66 60 q 7 -4 14 0 t 14 0" fill="none" stroke="#F472B6" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M 100 60 l -9 -4.5 v 9 z" fill="#F472B6"/>
+          </g>
+        </svg>
+      </div>
+      <div class="caption">
+        <b>S-Cut Play</b>
+        <p>La "S" termina en un play integrado y la flecha es una onda sonora cortada justo en el centro: sonido + edición + reproducción en una sola marca.</p>
+      </div>
+    </div>
+
+    <!-- ===== 1b. S-Cut Pause ===== -->
+    <div class="card">
+      <div class="canvas">
+        <svg width="150" height="150" viewBox="0 0 120 120">
+          <mask id="cutMaskP">
+            <rect width="120" height="120" fill="white"/>
+            <rect x="-30" y="52" width="180" height="16" fill="black" transform="rotate(-22 60 60)"/>
+          </mask>
+          <path d="M 80 30 C 80 13 42 13 42 31 C 42 48 78 52 78 69 C 78 87 42 89 42 76"
+                fill="none" stroke="url(#gv)" stroke-width="13" stroke-linecap="round" mask="url(#cutMaskP)"/>
+          <rect x="40" y="63" width="8" height="26" rx="4" fill="url(#gv)"/>
+          <rect x="54" y="63" width="8" height="26" rx="4" fill="url(#gv)"/>
+          <g transform="rotate(-22 60 60)">
+            <path d="M 6 60 q 7 -4 14 0 t 14 0 t 14 0" fill="none" stroke="#F472B6" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M 66 60 q 7 -4 14 0 t 14 0" fill="none" stroke="#F472B6" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M 100 60 l -9 -4.5 v 9 z" fill="#F472B6"/>
+          </g>
+        </svg>
+      </div>
+      <div class="caption">
+        <b>S-Cut Pause</b>
+        <p>Misma marca con pausa integrada al final: variante para estados de reproducción o splash screen.</p>
+      </div>
+    </div>
+
+    <!-- ===== 2. Wave Slash ===== -->
+    <div class="card">
+      <div class="canvas">
+        <svg width="150" height="150" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="46" fill="none" stroke="#F0EEE9" stroke-opacity=".22" stroke-width="2"/>
+          <g fill="url(#gv)">
+            <rect x="34" y="52" width="6" height="16" rx="3"/>
+            <rect x="44" y="44" width="6" height="32" rx="3"/>
+            <rect x="54" y="34" width="6" height="52" rx="3"/>
+            <rect x="64" y="40" width="6" height="40" rx="3"/>
+            <rect x="74" y="50" width="6" height="20" rx="3"/>
+          </g>
+          <line x1="22" y1="88" x2="98" y2="32" stroke="#F472B6" stroke-width="3"/>
+        </svg>
+      </div>
+      <div class="caption">
+        <b>Wave Slash</b>
+        <p>Waveform dentro del vinilo atravesada por el corte. Más literal y enérgico; buena para el splash o la portada.</p>
+      </div>
+    </div>
+
+    <!-- ===== 3. Cut & Play ===== -->
+    <div class="card">
+      <div class="canvas">
+        <svg width="150" height="150" viewBox="0 0 120 120">
+          <g fill="url(#gv)">
+            <rect x="14" y="52" width="7" height="16" rx="3.5"/>
+            <rect x="25" y="44" width="7" height="32" rx="3.5"/>
+            <rect x="36" y="34" width="7" height="52" rx="3.5"/>
+            <rect x="47" y="46" width="7" height="28" rx="3.5"/>
+          </g>
+          <line x1="63" y1="94" x2="71" y2="26" stroke="#F472B6" stroke-width="2.6"/>
+          <path d="M 80 38 L 104 60 L 80 82 Z" fill="url(#gv)"/>
+        </svg>
+      </div>
+      <div class="caption">
+        <b>Cut &amp; Play</b>
+        <p>Onda → corte → reproducción, en lectura izquierda a derecha. Muy claro como icono funcional de edición.</p>
+      </div>
+    </div>
+
+    <!-- ===== 1 sobre fondo claro ===== -->
+    <div class="card">
+      <div class="canvas light">
+        <svg width="150" height="150" viewBox="0 0 120 120">
+          <mask id="cutMask2">
+            <rect width="120" height="120" fill="white"/>
+            <rect x="-30" y="52" width="180" height="16" fill="black" transform="rotate(-22 60 60)"/>
+          </mask>
+          <path d="M 80 30 C 80 13 42 13 42 31 C 42 48 78 52 78 69 C 78 87 42 89 42 76"
+                fill="none" stroke="url(#gv)" stroke-width="13" stroke-linecap="round" mask="url(#cutMask2)"/>
+          <path d="M 42 63 L 42 89 L 63 76 Z" fill="url(#gv)"/>
+          <g transform="rotate(-22 60 60)">
+            <path d="M 6 60 q 7 -4 14 0 t 14 0 t 14 0" fill="none" stroke="#E11D74" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M 66 60 q 7 -4 14 0 t 14 0" fill="none" stroke="#E11D74" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M 100 60 l -9 -4.5 v 9 z" fill="#E11D74"/>
+          </g>
+        </svg>
+      </div>
+      <div class="caption">
+        <b>S-Cut sobre Cloud Dancer</b>
+        <p>Versión clara: la diagonal pasa a rosa profundo (#E11D74) para mantener contraste sobre blanco.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>Icono de app · S-Cut</h2>
+  <div class="icon-row">
+    <div class="icon-item">
+      <div class="appicon" style="width:132px;height:132px">
+        <svg width="104" height="104" viewBox="0 0 120 120">
+          <mask id="im1"><rect width="120" height="120" fill="white"/><rect x="-30" y="52" width="180" height="16" fill="black" transform="rotate(-22 60 60)"/></mask>
+          <path d="M 80 30 C 80 13 42 13 42 31 C 42 48 78 52 78 69 C 78 87 42 89 42 76" fill="none" stroke="url(#gv)" stroke-width="13" stroke-linecap="round" mask="url(#im1)"/>
+          <path d="M 42 63 L 42 89 L 63 76 Z" fill="url(#gv)"/>
+          <g transform="rotate(-22 60 60)">
+            <path d="M 6 60 q 7 -4 14 0 t 14 0 t 14 0" fill="none" stroke="#F472B6" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M 66 60 q 7 -4 14 0 t 14 0" fill="none" stroke="#F472B6" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M 100 60 l -9 -4.5 v 9 z" fill="#F472B6"/>
+          </g>
+        </svg>
+      </div>
+      <span>512 px</span>
+    </div>
+    <div class="icon-item">
+      <div class="appicon" style="width:88px;height:88px">
+        <svg width="68" height="68" viewBox="0 0 120 120">
+          <mask id="im2"><rect width="120" height="120" fill="white"/><rect x="-30" y="52" width="180" height="16" fill="black" transform="rotate(-22 60 60)"/></mask>
+          <path d="M 80 30 C 80 13 42 13 42 31 C 42 48 78 52 78 69 C 78 87 42 89 42 76" fill="none" stroke="url(#gv)" stroke-width="13" stroke-linecap="round" mask="url(#im2)"/>
+          <path d="M 42 63 L 42 89 L 63 76 Z" fill="url(#gv)"/>
+          <g transform="rotate(-22 60 60)">
+            <path d="M 6 60 q 7 -4 14 0 t 14 0 t 14 0" fill="none" stroke="#F472B6" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M 66 60 q 7 -4 14 0 t 14 0" fill="none" stroke="#F472B6" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M 100 60 l -9 -4.5 v 9 z" fill="#F472B6"/>
+          </g>
+        </svg>
+      </div>
+      <span>192 px</span>
+    </div>
+    <div class="icon-item">
+      <div class="appicon" style="width:56px;height:56px">
+        <svg width="42" height="42" viewBox="0 0 120 120">
+          <mask id="im3"><rect width="120" height="120" fill="white"/><rect x="-30" y="52" width="180" height="16" fill="black" transform="rotate(-22 60 60)"/></mask>
+          <path d="M 80 30 C 80 13 42 13 42 31 C 42 48 78 52 78 69 C 78 87 42 89 42 76" fill="none" stroke="url(#gv)" stroke-width="13" stroke-linecap="round" mask="url(#im3)"/>
+          <path d="M 42 63 L 42 89 L 63 76 Z" fill="url(#gv)"/>
+          <g transform="rotate(-22 60 60)">
+            <path d="M 6 60 q 7 -4 14 0 t 14 0 t 14 0" fill="none" stroke="#F472B6" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M 66 60 q 7 -4 14 0 t 14 0" fill="none" stroke="#F472B6" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M 100 60 l -9 -4.5 v 9 z" fill="#F472B6"/>
+          </g>
+        </svg>
+      </div>
+      <span>48 px</span>
+    </div>
+    <div class="icon-item">
+      <div class="appicon" style="width:34px;height:34px">
+        <svg width="25" height="25" viewBox="0 0 120 120">
+          <mask id="im4"><rect width="120" height="120" fill="white"/><rect x="-30" y="52" width="180" height="16" fill="black" transform="rotate(-22 60 60)"/></mask>
+          <path d="M 80 30 C 80 13 42 13 42 31 C 42 48 78 52 78 69 C 78 87 42 89 42 76" fill="none" stroke="url(#gv)" stroke-width="14" stroke-linecap="round" mask="url(#im4)"/>
+          <path d="M 42 62 L 42 90 L 64 76 Z" fill="url(#gv)"/>
+          <g transform="rotate(-22 60 60)">
+            <path d="M 6 60 q 7 -4 14 0 t 14 0 t 14 0" fill="none" stroke="#F472B6" stroke-width="3" stroke-linecap="round"/>
+            <path d="M 66 60 q 7 -4 14 0 t 14 0" fill="none" stroke="#F472B6" stroke-width="3" stroke-linecap="round"/>
+            <path d="M 100 60 l -9 -5 v 10 z" fill="#F472B6"/>
+          </g>
+        </svg>
+      </div>
+      <span>24 px</span>
+    </div>
+  </div>
+  <p class="note">
+    A 24 px la diagonal se engrosa y el trazo de la S sube a 14 para no perder legibilidad.
+  </p>
+
+  <h2>Wordmark</h2>
+  <div class="wordmark-card">
+    <div>
+      <div class="wordmark"><span class="w1">AudioMixer</span> <span class="w2">Shorts</span> <span class="w3">Studio</span></div>
+      <div class="tagline">corta · mezcla · exporta</div>
+    </div>
+    <div class="light-lockup">
+      <div class="wordmark"><span class="w1">AudioMixer</span> <span class="w2">Shorts</span> <span class="w3">Studio</span></div>
+      <div class="tagline">corta · mezcla · exporta</div>
+    </div>
+  </div>
+
+  <footer>AudioMixer Shorts Studio · Logo v2 · geometría propia, sin marcas de terceros</footer>
+</div>
+</body>
+</html>
