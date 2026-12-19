@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AudioMixer Shorts Studio · Vistas de la app</title>
+<style>
+  :root {
+    --cloud:#F0EEE9; --black:#050509; --panel:#0A0A10; --surface:#12121B; --surface2:#1A1A26;
+    --line:#262636; --violet:#8B5CF6; --cyan:#22D3EE; --amber:#FBBF24; --emerald:#34D399;
+    --pink:#F472B6; --red:#F87171; --muted:#A6A6BD; --faint:#6B6B84;
+    --primary-soft:rgba(139,92,246,.16); --data-soft:rgba(34,211,238,.14);
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--black); color:var(--cloud); font-family:"Segoe UI", system-ui, sans-serif; padding:36px 20px 70px; }
+  .page-head { max-width:1180px; margin:0 auto 30px; }
+  .page-head h1 { font-size:clamp(22px,3vw,32px); font-weight:800; letter-spacing:-.02em; }
+  .page-head h1 em { font-style:normal; background:linear-gradient(90deg,var(--violet),var(--cyan)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .page-head p { color:var(--muted); font-size:13px; margin-top:8px; max-width:640px; }
+
+  .gallery { max-width:1180px; margin:0 auto; display:flex; flex-wrap:wrap; gap:26px; justify-content:center; }
+  figure.screen { display:flex; flex-direction:column; align-items:center; gap:10px; }
+  figcaption { font-size:12px; color:var(--muted); font-weight:600; letter-spacing:.04em; }
+  figcaption span { color:var(--faint); font-weight:400; }
+
+  /* ===== Marco del teléfono ===== */
+  .frame {
+    width:340px; height:700px; border-radius:30px; overflow:hidden;
+    background:var(--black); border:1px solid var(--line);
+    box-shadow:0 18px 50px #000c, inset 0 0 0 4px #0A0A10;
+    display:flex; flex-direction:column; font-size:11px; position:relative;
+  }
+  .frame .pad { padding:0 14px; }
+  .status { display:flex; justify-content:space-between; padding:12px 18px 2px; font-size:9px; color:var(--muted); }
+
+  /* ===== Piezas comunes ===== */
+  .topbar { display:flex; align-items:center; gap:6px; padding:8px 12px; }
+  .icon-btn { width:30px; height:30px; border-radius:9px; border:none; background:transparent; color:var(--muted); font-size:14px; cursor:pointer; display:grid; place-items:center; }
+  .icon-btn:hover { background:var(--surface); color:var(--cloud); }
+  .ico { width:13px; height:13px; fill:currentColor; flex:0 0 auto; vertical-align:-2px; }
+  .ico.lg { width:16px; height:16px; }
+  .icon-btn .ico { width:16px; height:16px; }
+  .btn .ico { width:14px; height:14px; }
+  .btn.block .ico { width:15px; height:15px; }
+  .exit-overlay {
+    position:absolute; inset:0; z-index:50; background:#050509F2; backdrop-filter:blur(3px);
+    display:none; flex-direction:column; align-items:center; justify-content:center; gap:12px;
+    text-align:center; padding:30px; font-size:11px; color:var(--muted);
+  }
+  .exit-overlay.show { display:flex; }
+  .exit-overlay b { color:var(--cloud); font-size:14px; }
+  .exit-overlay .btn { padding:9px 18px; }
+  .topbar .title { flex:1; min-width:0; }
+  .topbar .title b { display:block; font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .topbar .title span { font-size:8.5px; color:var(--faint); }
+  .btn { border:none; border-radius:11px; padding:8px 13px; font-weight:800; font-size:10.5px; cursor:pointer; }
+  /* Degradado violeta oscuro -> claro para bajar la saturación de los botones */
+  .btn.primary { background:linear-gradient(135deg, #2E1065 0%, #6D28D9 60%, #A78BFA 100%); color:#F0EEE9; }
+  .btn.cyan { background:linear-gradient(135deg, #1F1147 0%, #5B21B6 60%, #8B5CF6 100%); color:#EDE9FE; }
+  .btn.ghost { background:rgba(139,92,246,.07); border:1px solid rgba(139,92,246,.35); color:var(--cloud); }
+  .btn.block { display:flex; align-items:center; justify-content:center; gap:7px; width:100%; padding:12px; font-size:11.5px; }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:14px; }
+  .chips { display:flex; flex-wrap:wrap; gap:5px; }
+  .chip { border:1px solid var(--line); background:var(--surface); color:var(--muted); font-size:8.5px; padding:4px 8px; border-radius:7px; font-weight:600; }
+  .chip.active { background:var(--data-soft); border-color:var(--cyan); color:var(--cyan); }
+  .chip.violet.active { background:var(--primary-soft); border-color:var(--violet); color:#C4B5FD; }
+  .chip.amber.active { background:rgba(251,191,36,.14); border-color:var(--amber); color:var(--amber); }
+  .field { display:flex; align-items:center; gap:7px; background:var(--surface); border:1px solid var(--line); border-radius:9px; padding:7px 10px; margin-top:7px; }
+  .field label { font-size:8px; color:var(--faint); white-space:nowrap; }
+  .field input { flex:1; background:none; border:none; outline:none; color:var(--cloud); font-size:9.5px; font-family:Consolas, monospace; min-width:0; }
+  .field .mini-btn { border:none; background:var(--primary-soft); color:#C4B5FD; font-size:8px; font-weight:700; padding:4px 7px; border-radius:5px; cursor:pointer; }
+  .meter { height:5px; border-radius:3px; background:var(--surface2); overflow:hidden; }
+  .meter i { display:block; height:100%; background:linear-gradient(90deg,var(--emerald),var(--amber)); }
+  .label-cap { font-size:8px; letter-spacing:.1em; text-transform:uppercase; color:var(--faint); margin:12px 0 6px; }
+  .divider { height:1px; background:var(--line); margin:10px 0; }
+
+  /* ===== Home ===== */
+  .hero { position:relative; text-align:center; padding:22px 14px 8px; overflow:hidden; }
+  .hero h2 { font-size:17px; font-weight:800; letter-spacing:-.01em; position:relative; z-index:2; }
+  .hero h2 span { color:var(--cyan); }
+  .hero h2 i { color:var(--violet); font-style:normal; }
+  .hero p { font-size:9px; color:var(--muted); margin-top:5px; line-height:1.45; position:relative; z-index:2; }
+  .hero .chips { justify-content:center; margin-top:9px; position:relative; z-index:2; }
+
+  /* Logo animado detrás del título y el eslogan */
+  .hero-logo {
+    position:absolute; left:50%; top:56%; transform:translate(-50%,-50%);
+    width:200px; height:180px; display:grid; place-items:center;
+    pointer-events:none; z-index:1; opacity:.55;
+  }
+  .hero-logo::after {
+    content:""; position:absolute; inset:6%;
+    background:radial-gradient(circle at 30% 50%, rgba(0,229,255,.22), transparent 55%);
+    mix-blend-mode:screen; border-radius:50%;
+    animation:heroShimmer 3.8s ease-in-out infinite;
+  }
+  @keyframes heroShimmer {
+    0%,100% { transform:translateX(-16px); opacity:.35 }
+    50% { transform:translateX(16px); opacity:.95 }
+  }
+  .hero-logo svg { width:200px; height:200px; overflow:visible; animation:heroFloat 4.2s ease-in-out infinite; }
+  @keyframes heroFloat { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-5px) } }
+  .hero-logo .pulse {
+    position:absolute; width:64px; height:64px; border-radius:50%;
+    border:1px solid rgba(34,211,238,.5); animation:heroPulse 2.6s ease-out infinite;
+  }
+  .hero-logo .p2 { border-color:rgba(139,92,246,.55); animation-delay:1.3s; }
+  @keyframes heroPulse { from { transform:scale(.55); opacity:.8 } to { transform:scale(2.4); opacity:0 } }
+  .hero-logo .s-stroke {
+    stroke-dasharray:140;
+    filter:drop-shadow(0 0 4px rgba(34,211,238,.6));
+    animation:heroDraw 4.5s linear infinite, heroGlow 2.6s ease-in-out infinite;
+  }
+  @keyframes heroDraw { from { stroke-dashoffset:140 } to { stroke-dashoffset:-140 } }
+  @keyframes heroGlow { 0%,100% { opacity:.75 } 50% { opacity:1 } }
+  .hero-logo .wbar {
+    transform-box:fill-box; transform-origin:center;
+    animation-name:heroEq; animation-timing-function:ease-in-out; animation-iteration-count:infinite;
+  }
+  /* Onda viajera: cada barra con fase y velocidad propia (la duración se asigna por JS) */
+  @keyframes heroEq { 0%,100% { transform:scaleY(.18) } 45% { transform:scaleY(1.3) } 70% { transform:scaleY(.6) } }
+  .hero-logo .cutline { animation:heroSweep 3.2s ease-in-out infinite; }
+  @keyframes heroSweep { 0%,100% { opacity:.35 } 50% { opacity:1 } }
+  .hero-logo .scissors { transform-box:fill-box; transform-origin:center; animation:heroSnip 2.4s ease-in-out infinite; }
+  @keyframes heroSnip {
+    0%, 100% { transform:rotate(0deg) }
+    40% { transform:rotate(10deg) }
+    55% { transform:rotate(-5deg) }
+    70% { transform:rotate(4deg) }
+  }
+  .import-card { margin:10px 14px 0; }
+  .import-card h3 { font-size:12.5px; display:flex; align-items:center; gap:7px; justify-content:center; }
+  .import-card .sub { text-align:center; font-size:9px; color:var(--muted); margin:4px 0 10px; line-height:1.4; }
+  .import-card .btn { margin-top:6px; }
+  .formats { justify-content:center; margin-top:10px; }
+
+  /* ===== Biblioteca ===== */
+  .sheet-head { text-align:center; padding:10px 0 4px; }
+  .sheet-head .grip { width:34px; height:4px; border-radius:2px; background:var(--surface2); margin:0 auto 10px; }
+  .sheet-head h3 { font-size:14px; }
+  .tabs { display:flex; gap:4px; margin:8px 14px; }
+  .tabs .chip { flex:1; text-align:center; padding:7px 4px; }
+  .memory { margin:0 14px 8px; }
+  .memory .line { display:flex; justify-content:space-between; font-size:8px; color:var(--faint); margin-bottom:4px; }
+  .memory .line b { color:var(--emerald); }
+  .src { margin:0 14px 8px; padding:10px; }
+  .src .row1 { display:flex; align-items:center; gap:6px; }
+  .src .dot { width:7px; height:7px; border-radius:50%; }
+  .src .name { flex:1; font-size:10px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .src .dur { font-family:Consolas, monospace; font-size:9px; color:var(--cyan); }
+  .src .origin { font-size:7.5px; color:var(--faint); border:1px solid var(--line); border-radius:5px; padding:1px 5px; }
+  .src .wave { display:flex; align-items:center; justify-content:space-between; gap:2px; height:22px; margin:7px 0; }
+  .src .wave i { flex:0 0 auto; width:5px; border-radius:1px; }
+  .src .actions { display:flex; gap:4px; }
+  .src .actions button { flex:1; border:1px solid var(--line); background:transparent; color:var(--muted); font-size:7.5px; padding:4px 2px; border-radius:6px; cursor:pointer; }
+  .src .actions button.danger { color:var(--red); border-color:rgba(248,113,113,.35); }
+  .folder-row { display:flex; gap:4px; margin:0 14px; }
+
+  /* ===== Exportar ===== */
+  .export-pad { padding:0 14px; display:flex; flex-direction:column; gap:9px; }
+  .export-pad h3 { font-size:13px; }
+  .export-pad .hint { font-size:8.5px; color:var(--faint); line-height:1.4; }
+  .seg-row { display:flex; align-items:center; gap:6px; padding:8px 10px; }
+  .seg-row .idx { width:18px; height:18px; border-radius:6px; background:var(--primary-soft); color:#C4B5FD; display:grid; place-items:center; font-size:8px; font-weight:800; }
+  .seg-row .name { flex:1; font-size:9.5px; }
+  .seg-row .t { font-family:Consolas, monospace; font-size:8.5px; color:var(--cyan); }
+  .seg-row button { border:1px solid var(--line); background:none; color:var(--muted); border-radius:6px; font-size:7.5px; padding:3px 6px; cursor:pointer; }
+  .switch { width:30px; height:16px; border-radius:999px; background:var(--violet); position:relative; margin-left:auto; }
+  .switch::after { content:""; position:absolute; right:2px; top:2px; width:12px; height:12px; border-radius:50%; background:#0D0618; }
+
+  /* ===== Ajustes ===== */
+  .info-grid { display:grid; grid-template-columns:1fr 1fr; gap:5px; }
+  .info { background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:6px 8px; display:flex; flex-direction:column; gap:2px; font-size:7.5px; color:var(--faint); }
+  .info b { color:var(--cloud); font-size:8.5px; font-family:Consolas, monospace; }
+
+  /* ===== Enlace ===== */
+  .preview-card { display:flex; gap:9px; padding:9px; border:1px solid rgba(52,211,153,.5); border-radius:12px; background:var(--surface); margin-top:9px; }
+  .preview-card .thumb { width:56px; height:78px; border-radius:8px; background:linear-gradient(135deg, rgba(139,92,246,.5), rgba(34,211,238,.5)); display:grid; place-items:center; color:#0D0618; font-size:16px; }
+  .preview-card .meta { flex:1; min-width:0; display:flex; flex-direction:column; gap:4px; justify-content:center; }
+  .preview-card .ok { font-size:7.5px; color:var(--emerald); font-weight:700; }
+  .preview-card .ttl { font-size:10px; font-weight:700; }
+  .preview-card .who { font-size:8.5px; color:var(--cyan); }
+  .preview-card .dur { font-size:8px; color:var(--faint); font-family:Consolas, monospace; }
+  .disclaimer { font-size:7.5px; color:var(--faint); line-height:1.5; margin-top:9px; }
+</style>
+</head>
+<body>
+
+<!-- ===== Set de iconos SVG (sin emojis) ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.4-2.5 1a7.5 7.5 0 0 0-1.7-1L15 3h-4l-.3 2.9a7.5 7.5 0 0 0-1.7 1l-2.5-1-2 3.4L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.4 2.5-1a7.5 7.5 0 0 0 1.7 1L11 21h4l.3-2.9a7.5 7.5 0 0 0 1.7-1l2.5 1 2-3.4-2.1-1.7zM13 15.5A3.5 3.5 0 1 1 13 8.5a3.5 3.5 0 0 1 0 7z"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24"><path d="M13 3h-2v10h2V3zm4.83 2.17-1.42 1.42A6.92 6.92 0 0 1 19 12a7 7 0 1 1-14 0c0-2.23 1.04-4.21 2.66-5.5L6.24 5.08A8.93 8.93 0 0 0 3 12a9 9 0 1 0 14.83-6.83z"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></symbol>
+  <symbol id="i-library" viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-8 12.5v-9l6 4.5-6 4.5z"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7a5 5 0 0 0 0 10h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4a5 5 0 0 0 0-10z"/></symbol>
+  <symbol id="i-eq" viewBox="0 0 24 24"><path d="M7 20h2V4H7v16zm4 0h2V8h-2v12zm4 0h2V12h-2v8zm4 0h2V2h-2v18z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></symbol>
+  <symbol id="i-insert-start" viewBox="0 0 24 24"><path d="M6 4H4v16h2V4zm14 7h-8V7l-6 5 6 5v-4h8v-2z"/></symbol>
+  <symbol id="i-insert-end" viewBox="0 0 24 24"><path d="M18 4h2v16h-2V4zM4 11h8V7l6 5-6 5v-4H4v-2z"/></symbol>
+</svg>
+
+<div class="page-head">
+  <h1>AudioMixer <em>Shorts</em> Studio · Vistas de la app</h1>
+  <p>Maqueta HTML/CSS de las pantallas principales con la identidad visual de marca. Complementa la vista interactiva del Editor.</p>
+</div>
+
+<div class="gallery">
+
+  <!-- ==================== HOME ==================== -->
+  <figure class="screen">
+    <div class="frame">
+      <div class="status"><span>11:42</span><span>▮▮▮ 88%</span></div>
+      <div class="topbar" style="padding:4px 12px 0">
+        <div class="title"><b>AudioMixer Shorts Studio</b><span>estudio de audio</span></div>
+        <button class="icon-btn" id="homeSettings" title="Ajustes"><svg class="ico"><use href="#i-gear"/></svg></button>
+        <button class="icon-btn" id="homeExit" title="Salir (toca 2 veces)"><svg class="ico"><use href="#i-power"/></svg></button>
+      </div>
+      <div class="hero">
+        <!-- Logo animado de la app (detrás del título y eslogan) -->
+        <div class="hero-logo" aria-hidden="true">
+          <span class="pulse p1"></span><span class="pulse p2"></span>
+          <svg viewBox="0 0 108 108">
+            <defs>
+              <linearGradient id="hg" x1="40" y1="28" x2="68" y2="76" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#8B5CF6"/><stop offset="1" stop-color="#22D3EE"/>
+              </linearGradient>
+              <clipPath id="cu"><polygon points="-2,-2.25 106,-2.25 106,2.5 -2,97"/></clipPath>
+              <clipPath id="cl"><polygon points="110,7 110,110 2,110 2,101.5"/></clipPath>
+            </defs>
+            <path class="s-stroke" d="M68 36C68 30 60 28 54 28C46 28 40 32 40 38C40 46 48 49 54 52C60 55 68 58 68 66C68 72 62 76 54 76C46 76 40 73 40 68"
+                  fill="none" stroke="url(#hg)" stroke-width="9" stroke-linecap="round"/>
+            <g class="bars-layer" clip-path="url(#cu)" transform="translate(-0.8,-0.9)"></g>
+            <g class="bars-layer" clip-path="url(#cl)" transform="translate(0.8,0.9)"></g>
+            <line class="cutline" x1="50" y1="55.8" x2="79" y2="31.5" stroke="#FF2D95" stroke-width="2" stroke-linecap="round" stroke-dasharray="3.4 3"/>
+            <g class="scissors"><g transform="translate(38 66.1) rotate(-41.2)">
+              <g fill="none" stroke="#FF2D95" stroke-linecap="round">
+                <path d="M-5 3L12 -2.4M-5 -3L12 2.4" stroke-width="2.4"/>
+                <circle cx="-8.2" cy="4.2" r="3.2" stroke-width="1.8"/>
+                <circle cx="-8.2" cy="-4.2" r="3.2" stroke-width="1.8"/>
+              </g>
+              <circle r="1.2" fill="#07070D"/>
+            </g></g>
+          </svg>
+        </div>
+        <h2>AudioMixer <span>Shorts</span> <i>Studio</i></h2>
+        <p>Clips cortos para stickers con audio, mezcla multipista, transiciones DSP y efectos DJ.</p>
+        <div class="chips">
+          <span class="chip">Clips cortos</span><span class="chip">Multipista</span>
+          <span class="chip">EQ 3 bandas</span><span class="chip">Efectos DJ</span>
+        </div>
+      </div>
+
+      <div class="card import-card">
+        <h3><svg class="ico lg"><use href="#i-music"/></svg> Importar audios o videos</h3>
+        <p class="sub">Abre varios archivos, lee tu carpeta Descargas o importa desde un enlace.</p>
+        <button class="btn primary block"><svg class="ico"><use href="#i-folder"/></svg> Abrir audio o video</button>
+        <button class="btn cyan block"><svg class="ico"><use href="#i-library"/></svg> Biblioteca: Descargas / Elegir Carpeta</button>
+        <button class="btn ghost block"><svg class="ico"><use href="#i-music"/></svg> Cargar pista de demostración</button>
+        <button class="btn ghost block"><svg class="ico"><use href="#i-link"/></svg> Desde enlace de video o audio</button>
+        <div class="chips formats">
+          <span class="chip">MP3</span><span class="chip">WAV</span><span class="chip">M4A</span>
+          <span class="chip">OGG</span><span class="chip">FLAC</span><span class="chip">MP4</span>
+        </div>
+      </div>
+
+      <div class="card" style="margin:10px 14px 0">
+        <div style="display:flex; align-items:center; gap:6px; font-size:10px; font-weight:700;"><svg class="ico lg"><use href="#i-gear"/></svg> Rendimiento del dispositivo</div>
+        <div class="chips" style="margin-top:7px">
+          <span class="chip">GPU: Adreno 730</span><span class="chip">GLES 3.2</span>
+          <span class="chip active">Shader AGSL: activo</span><span class="chip">Heap: 576 MB</span>
+        </div>
+      </div>
+      <div class="exit-overlay" id="exitOverlay">
+        <b>Aplicación cerrada</b>
+        <span>Simulación del cierre de AudioMixer Shorts Studio.</span>
+        <button class="btn primary" id="reopen">Reabrir</button>
+      </div>
+    </div>
+    <figcaption>Inicio <span>· Home</span></figcaption>
+  </figure>
+
+  <!-- ==================== BIBLIOTECA ==================== -->
+  <figure class="screen">
+    <div class="frame">
+      <div class="status"><span>11:42</span><span>▮▮▮ 88%</span></div>
+      <div class="sheet-head">
+        <div class="grip"></div>
+        <h3 style="display:flex; align-items:center; justify-content:center; gap:6px;"><svg class="ico lg"><use href="#i-library"/></svg> Biblioteca</h3>
+      </div>
+      <div class="tabs" id="libTabs">
+        <span class="chip active" data-tab="loaded">Cargadas</span>
+        <span class="chip" data-tab="device">Dispositivo</span>
+        <span class="chip" data-tab="dj">Sonidos DJ</span>
+      </div>
+
+      <div class="memory">
+        <div class="line"><span>Memoria de la mezcla</span><b>12:34 de 17:07 en RAM</b></div>
+        <div class="meter"><i style="width:73%"></i></div>
+      </div>
+
+      <div id="tab-loaded">
+        <div class="card src">
+          <div class="row1">
+            <span class="dot" style="background:var(--cyan)"></span>
+            <span class="name">voice_intro.mp3</span>
+            <span class="origin">Archivo</span>
+            <span class="dur">00:42.2</span>
+          </div>
+          <div class="wave">
+            <i style="height:30%;background:var(--cyan)"></i><i style="height:60%;background:var(--cyan)"></i><i style="height:90%;background:var(--cyan)"></i><i style="height:45%;background:var(--cyan)"></i><i style="height:70%;background:var(--cyan)"></i><i style="height:25%;background:var(--cyan)"></i><i style="height:80%;background:var(--cyan)"></i><i style="height:50%;background:var(--cyan)"></i><i style="height:35%;background:var(--cyan)"></i>
+          </div>
+          <div class="actions">
+            <button><svg class="ico"><use href="#i-insert-start"/></svg> Inicio</button><button>Final <svg class="ico"><use href="#i-insert-end"/></svg></button>
+            <button><svg class="ico"><use href="#i-download"/></svg> Exportar</button><button class="danger"><svg class="ico"><use href="#i-trash"/></svg> Quitar</button>
+          </div>
+        </div>
+        <div class="card src">
+          <div class="row1">
+            <span class="dot" style="background:var(--violet)"></span>
+            <span class="name">beat_128bpm.m4a</span>
+            <span class="origin">Enlace</span>
+            <span class="dur">02:14.0</span>
+          </div>
+          <div class="wave">
+            <i style="height:50%;background:var(--violet)"></i><i style="height:80%;background:var(--violet)"></i><i style="height:40%;background:var(--violet)"></i><i style="height:65%;background:var(--violet)"></i><i style="height:30%;background:var(--violet)"></i><i style="height:75%;background:var(--violet)"></i><i style="height:55%;background:var(--violet)"></i><i style="height:85%;background:var(--violet)"></i><i style="height:45%;background:var(--violet)"></i>
+          </div>
+          <div class="actions">
+            <button><svg class="ico"><use href="#i-insert-start"/></svg> Inicio</button><button>Final <svg class="ico"><use href="#i-insert-end"/></svg></button>
+            <button><svg class="ico"><use href="#i-download"/></svg> Exportar</button><button class="danger"><svg class="ico"><use href="#i-trash"/></svg> Quitar</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-device" style="display:none">
+        <div class="folder-row">
+          <span class="chip active">Descargas</span><span class="chip">Música</span>
+          <span class="chip">Elegir carpeta…</span><span class="chip"><svg class="ico"><use href="#i-refresh"/></svg></span>
+        </div>
+        <div class="card src" style="margin-top:8px">
+          <div class="row1"><span class="dot" style="background:var(--emerald)"></span><span class="name">WhatsApp Audio 2026-12-18.m4a</span><span class="dur">00:18</span></div>
+          <div class="actions" style="margin-top:7px"><button><svg class="ico"><use href="#i-plus"/></svg> Cargar</button><button><svg class="ico"><use href="#i-play"/></svg> Previsualizar</button></div>
+        </div>
+        <div class="card src">
+          <div class="row1"><span class="dot" style="background:var(--amber)"></span><span class="name">Salsa_Rom.mp3</span><span class="dur">06:59</span></div>
+          <div class="actions" style="margin-top:7px"><button><svg class="ico"><use href="#i-plus"/></svg> Cargar</button><button><svg class="ico"><use href="#i-play"/></svg> Previsualizar</button></div>
+        </div>
+      </div>
+
+      <div id="tab-dj" style="display:none">
+        <div class="card src">
+          <div class="row1"><span class="dot" style="background:var(--pink)"></span><span class="name">DJ Airhorn Club (Triple)</span><span class="dur">3.2 s</span></div>
+          <div class="actions" style="margin-top:7px"><button><svg class="ico"><use href="#i-insert-start"/></svg> Al inicio</button><button>Al final <svg class="ico"><use href="#i-insert-end"/></svg></button></div>
+        </div>
+        <div class="card src">
+          <div class="row1"><span class="dot" style="background:var(--amber)"></span><span class="name">Base Rítmica Electro 128 BPM</span><span class="dur">8.0 s</span></div>
+          <div class="actions" style="margin-top:7px"><button><svg class="ico"><use href="#i-insert-start"/></svg> Al inicio</button><button>Al final <svg class="ico"><use href="#i-insert-end"/></svg></button></div>
+        </div>
+      </div>
+    </div>
+    <figcaption>Biblioteca <span>· fuentes, memoria del teléfono y sonidos DJ</span></figcaption>
+  </figure>
+
+  <!-- ==================== EXPORTAR ==================== -->
+  <figure class="screen">
+    <div class="frame">
+      <div class="status"><span>11:42</span><span>▮▮▮ 88%</span></div>
+      <div class="topbar">
+        <button class="icon-btn">←</button>
+        <div class="title"><b>Exportar</b><span>Mezcla final · 00:16.00</span></div>
+      </div>
+      <div class="export-pad">
+        <div class="field"><label>Nombre</label><input value="mi_mezcla"><span class="mini-btn">.m4a</span></div>
+
+        <div class="label-cap">Formato</div>
+        <div class="chips">
+          <span class="chip active">M4A / AAC</span><span class="chip">WAV</span><span class="chip">MP3</span>
+        </div>
+
+        <div class="label-cap">Bitrate</div>
+        <div class="chips">
+          <span class="chip">128k</span><span class="chip active">192k</span><span class="chip">256k</span><span class="chip">320k</span>
+        </div>
+
+        <div class="field" style="margin-top:2px">
+          <label>Estéreo</label><input value="2 canales · 44.1 kHz" readonly><span class="switch"></span>
+        </div>
+
+        <div class="meter" style="margin-top:4px"><i style="width:64%"></i></div>
+        <div class="hint">Exportando 2 pasadas DSP · 64%</div>
+
+        <button class="btn primary block"><svg class="ico"><use href="#i-download"/></svg> Exportar mezcla completa</button>
+
+        <div class="label-cap">Segmentos de la mezcla</div>
+        <div class="card" style="padding:6px">
+          <div class="seg-row"><span class="idx">1</span><span class="name">Segmento 1</span><span class="t">00:12.3</span><button><svg class="ico"><use href="#i-download"/></svg></button></div>
+          <div class="seg-row"><span class="idx">2</span><span class="name">Segmento 2</span><span class="t">00:08.7</span><button><svg class="ico"><use href="#i-download"/></svg></button></div>
+          <div class="seg-row"><span class="idx">3</span><span class="name">Segmento 3</span><span class="t">00:05.2</span><button><svg class="ico"><use href="#i-download"/></svg></button></div>
+        </div>
+      </div>
+    </div>
+    <figcaption>Exportar <span>· mezcla completa o por segmento</span></figcaption>
+  </figure>
+
+  <!-- ==================== AJUSTES ==================== -->
+  <figure class="screen" id="screen-settings">
+    <div class="frame">
+      <div class="status"><span>11:42</span><span>▮▮▮ 88%</span></div>
+      <div class="topbar">
+        <button class="icon-btn">←</button>
+        <div class="title"><b>Ajustes</b><span>almacenamiento, descargas y dispositivo</span></div>
+      </div>
+      <div class="export-pad">
+        <div class="label-cap">Carpeta de guardado</div>
+        <div class="field"><label>Ruta</label><input value="Música/AudioMixer" readonly><span class="mini-btn">Cambiar</span></div>
+
+        <div class="label-cap">Descargar recurso desde URL</div>
+        <div class="field"><label>URL</label><input placeholder="https://…/recurso.m4a"><span class="mini-btn">Descargar</span></div>
+
+        <div class="label-cap">Almacenamiento</div>
+        <div class="meter"><i style="width:22%"></i></div>
+        <div class="hint" style="margin-top:5px">48.6 MB · 15 archivos descargados (se conservan los más recientes).</div>
+
+        <div class="label-cap">Dispositivo</div>
+        <div class="info-grid">
+          <div class="info">GPU<b>Adreno 730</b></div>
+          <div class="info">OpenGL ES<b>3.2</b></div>
+          <div class="info">Shader AGSL<b>Activo</b></div>
+          <div class="info">Heap máximo<b>576 MB</b></div>
+          <div class="info">Presupuesto audio<b>17:07</b></div>
+          <div class="info">Versión<b>v1.0.0</b></div>
+        </div>
+
+        <div class="label-cap">Privacidad</div>
+        <div class="hint">La descarga solo usa contenido propio o con permiso. Los archivos quedan en el almacenamiento de la app.</div>
+      </div>
+    </div>
+    <figcaption>Ajustes <span>· rutas y descargas</span></figcaption>
+  </figure>
+
+  <!-- ==================== IMPORTAR ENLACE ==================== -->
+  <figure class="screen">
+    <div class="frame">
+      <div class="status"><span>11:42</span><span>▮▮▮ 88%</span></div>
+      <div class="sheet-head">
+        <div class="grip"></div>
+        <h3 style="text-align:left; display:flex; gap:7px; align-items:center; padding:0 14px"><svg class="ico lg"><use href="#i-link"/></svg> Importar desde enlace</h3>
+      </div>
+      <div class="pad">
+        <p style="font-size:9px; color:var(--muted); margin:6px 0; line-height:1.45">Pega un enlace de video o audio: verás la vista previa antes de descargar y convertir su audio.</p>
+        <div class="chips"><span class="chip active">TT</span><span class="chip">YT</span><span class="chip">IG</span><span class="chip">FB</span><span class="chip">X</span><span class="chip">SC</span><span class="chip">VM</span><span class="chip">TW</span><span class="chip">RD</span></div>
+        <div class="field"><label>Enlace</label><input value="https://www.tiktok.com/@jimmyelunico01/video/7423005836773051653"><span class="mini-btn">Pegar</span></div>
+
+        <div class="preview-card">
+          <div class="thumb"><svg class="ico lg"><use href="#i-play"/></svg></div>
+          <div class="meta">
+            <div class="ok"><svg class="ico"><use href="#i-check"/></svg> TT conectado · Vista previa lista</div>
+            <div class="ttl">hashtag parati (clip de prueba)</div>
+            <div class="who">@jimmyelunico01</div>
+            <div class="dur">Duración: 00:33</div>
+          </div>
+        </div>
+
+        <button class="btn primary block" style="margin-top:10px"><svg class="ico"><use href="#i-download"/></svg> Descargar y extraer audio</button>
+        <p class="disclaimer">El audio se convierte a M4A y queda listo para cortarlo en el Editor. Repositorio: Music/AudioMixer</p>
+      </div>
+    </div>
+    <figcaption>Importar enlace <span>· vista previa y conversión</span></figcaption>
+  </figure>
+</div>
+
+<script>
+  // Tabs de la Biblioteca
+  document.querySelectorAll('#libTabs .chip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('#libTabs .chip').forEach((c) => c.classList.remove('active'));
+      chip.classList.add('active');
+      ['loaded', 'device', 'dj'].forEach((t) => {
+        document.getElementById('tab-' + t).style.display = t === chip.dataset.tab ? '' : 'none';
+      });
+    });
+  });
+
+  // Ajustes desde la Home: lleva a la vista de Ajustes
+  document.getElementById('homeSettings').addEventListener('click', () => {
+    document.getElementById('screen-settings').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  // Barras de la waveform del logo (mismas del icono), en las dos capas recortadas por la diagonal
+  const LOGO_BARS = [
+    [30.4, 47, 10], [34.8, 41, 22], [39.2, 34, 36], [43.6, 41, 22], [48.0, 47, 10],
+    [56.8, 34, 36], [61.2, 40, 24], [65.6, 46, 12], [70.0, 40, 24], [74.4, 34, 36]
+  ];
+  document.querySelectorAll('.bars-layer').forEach((layer, li) => {
+    LOGO_BARS.forEach(([x, y, h], i) => {
+      const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      r.setAttribute('x', x); r.setAttribute('y', y);
+      r.setAttribute('width', 3.2); r.setAttribute('height', h);
+      r.setAttribute('rx', 1.6);
+      r.setAttribute('fill', '#FFFFFF');
+      r.setAttribute('stroke', '#07070D');
+      r.setAttribute('stroke-width', 1.3);
+      r.setAttribute('paint-order', 'stroke');
+      r.setAttribute('class', 'wbar');
+      // Fase y velocidad distintas por barra: forma una onda que viaja por el logo
+      r.style.animationDelay = (li * 0.05 + i * 0.11) + 's';
+      r.style.animationDuration = (0.72 + (i % 4) * 0.14) + 's';
+      layer.appendChild(r);
+    });
+  });
+
+  // Salir de la app: doble toque -> alerta de confirmación
+  let exitTaps = 0, exitTimer = null;
+  document.getElementById('homeExit').addEventListener('click', () => {
+    exitTaps++;
+    clearTimeout(exitTimer);
+    if (exitTaps >= 2) {
+      exitTaps = 0;
+      if (confirm('¿Quieres cerrar AudioMixer Shorts Studio?')) {
+        document.getElementById('exitOverlay').classList.add('show');
+      }
+    } else {
+      exitTimer = setTimeout(() => { exitTaps = 0; }, 1600);
+    }
+  });
+  document.getElementById('reopen').addEventListener('click', () => {
+    document.getElementById('exitOverlay').classList.remove('show');
+  });
+</script>
+</body>
+</html>
