@@ -1,5 +1,7 @@
 # AudioMixer Shorts Studio - Releases
 
+<img src="logo-animado.gif" alt="AudioMixer Shorts Studio" width="260" />
+
 APKs de prueba de **AudioMixer Shorts Studio**, un editor y mezclador de audio multipista para telefonos.
 
 - Descarga la ultima version en [Releases](https://github.com/Diero15/AudioMixer-Shorts-Studio-Releases/releases)
