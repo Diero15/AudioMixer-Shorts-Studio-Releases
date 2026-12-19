@@ -11,10 +11,8 @@ APKs de prueba de **AudioMixer Shorts Studio**, un editor y mezclador de audio m
 | Inicio | Editor |
 |---|---|
 | ![Inicio](https://github.com/Diero15/AudioMixer-Shorts-Studio-Releases/releases/download/v1.0.0/screenshot-inicio.png) | ![Editor](https://github.com/Diero15/AudioMixer-Shorts-Studio-Releases/releases/download/v1.0.0/screenshot-editor.png) |
-## Vistas de la app (HTML/CSS)
+## Capturas de la app (version full)
 
-- [editor-preview.html](design/editor-preview.html) - editor interactivo
-- [screens-preview.html](design/screens-preview.html) - Inicio, Biblioteca, Exportar, Ajustes, Importar enlace
-- [brand-preview.html](design/brand-preview.html) - identidad y teoria del color
-- [logo-v2.html](design/logo-v2.html) - conceptos de logo
-- [logo-animation.html](design/logo-animation.html) - animacion del logo
+| Inicio | Editor | Importar enlace |
+|---|---|---|
+| ![Inicio](screenshots/inicio.png) | ![Editor](screenshots/editor.png) | ![Importar enlace](screenshots/importar-enlace.png) |
